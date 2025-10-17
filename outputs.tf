@@ -1,29 +1,29 @@
 output "storage_service_identity" {
   description = "Service identity for Cloud Storage"
-  value       = data.google_storage_project_service_account.storage.email_address
+  value       = google_project_service_identity.storage.email
 }
 
-output "bigquery_service_identity" {
-  description = "Service identity for BigQuery"
-  value       = "service-${local.project_number}@gcp-sa-bigquery.iam.gserviceaccount.com"
+output "bigquery_storage_service_identity" {
+  description = "Service identity for BigQuery Storage API"
+  value       = google_project_service_identity.bigquery_storage.email
 }
 
 output "dataflow_service_identity" {
   description = "Service identity for Dataflow"
-  value       = "service-${local.project_number}@dataflow-service-producer-prod.iam.gserviceaccount.com"
+  value       = google_project_service_identity.dataflow.email
 }
 
 output "compute_service_identity" {
   description = "Service identity for Compute Engine"
-  value       = "service-${local.project_number}@compute-system.iam.gserviceaccount.com"
+  value       = google_project_service_identity.compute.email
 }
 
 output "all_service_identities" {
   description = "All service identities"
   value = {
-    storage = data.google_storage_project_service_account.storage.email_address
-    bigquery = "service-${local.project_number}@gcp-sa-bigquery.iam.gserviceaccount.com"
-    dataflow = "service-${local.project_number}@dataflow-service-producer-prod.iam.gserviceaccount.com"
-    compute = "service-${local.project_number}@compute-system.iam.gserviceaccount.com"
+    storage        = google_project_service_identity.storage.email
+    bigquery_storage = google_project_service_identity.bigquery_storage.email
+    dataflow       = google_project_service_identity.dataflow.email
+    compute        = google_project_service_identity.compute.email
   }
 }
